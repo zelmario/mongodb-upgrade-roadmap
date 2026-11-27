@@ -546,3 +546,15 @@ test('zlib mitigation for CVE-2025-14847 shows once where no fix exists', () => 
   assert.deepEqual(count({ from: '4.2.25', to: '4.4', distribution: 'mongodb-community' }), [1]);
   assert.deepEqual(count({ from: '4.4.29', to: '5.0', distribution: 'mongodb-community' }), [0]);
 });
+
+test('work to do before setFCV or before monitoring breaks is in Before, not After', () => {
+  const where = (from, to, id, extra = {}) => {
+    const h = buildRoadmap({ from, to, topology: 'replset', ...extra }, kb).hops.find((x) => x.to === to);
+    return h.preflight.some((i) => i.id === id) ? 'before' : h.post.some((i) => i.id === id) ? 'after' : 'missing';
+  };
+  assert.equal(where('7.0.45-24', '8.0', 'serverstatus-metrics-renamed-80'), 'before');
+  assert.equal(where('6.0.30-24', '7.0', 'tickets-zero-not-overload-70'), 'before');
+  assert.equal(where('4.4.29-28', '5.0', 'geohaystack-removed-50'), 'before');
+  assert.equal(where('8.0.38', '9.0', 'odm-syncindexes-90', { distribution: 'mongodb-community' }), 'before');
+  assert.equal(where('7.0.45-24', '8.0', 'pbm-new-backup-after-setfcv'), 'after');
+});
