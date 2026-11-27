@@ -465,7 +465,11 @@ const BUILD = /*__BUILD__*/;
     if (drv.length) q.set('drivers', drv.join(','));
     return q.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
   }
-  const shareUrl = (s) => `${location.origin === 'null' ? '' : location.origin}${location.pathname}?${toQuery(s)}`;
+  // Framed copies (an embedded artifact) and files opened from disk have no address
+  // anyone else can open: their links point at the public page instead.
+  const PUBLIC_URL = 'https://zelmario.github.io/mongodb-upgrade-roadmap/';
+  const framed = (() => { try { return window.top !== window; } catch { return true; } })();
+  const shareUrl = (s) => `${framed || !/^https?:$/.test(location.protocol) ? PUBLIC_URL : location.origin + location.pathname}?${toQuery(s)}`;
   // A version from a link: a series ("8.0"), an exact release, or a PSMDB release
   // without its build suffix ("8.0.38" finds 8.0.38-16).
   function resolveVersion(dist, v) {
