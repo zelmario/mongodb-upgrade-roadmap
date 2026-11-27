@@ -449,6 +449,54 @@ const BUILD = /*__BUILD__*/;
     };
   }
 
+  // ---------- shareable link ----------
+  // The plan's selectors live in the query string, so a link opens the same plan.
+  // Example: ?dist=psmdb&from=6.0.29-23&to=8.0.38-16&topology=sharded&pm=yum
+  // Values that are not valid any more fall back to the defaults in writeForm.
+  function toQuery(s) {
+    const q = new URLSearchParams();
+    q.set('dist', s.dist);
+    q.set('from', s.fromExact || s.fromMajor);
+    q.set('to', s.toExact || s.to);
+    q.set('topology', s.topology);
+    if (s.platform === 'operator') q.set('platform', 'operator'); else q.set('pm', s.pm);
+    for (const k of ['arch', 'os', 'fcv', 'pbm', 'pmm', 'operator']) if (s[k]) q.set(k, s[k]);
+    const drv = s.drivers.filter((d) => d.key && d.version).map((d) => `${d.key}:${d.version}`);
+    if (drv.length) q.set('drivers', drv.join(','));
+    return q.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
+  }
+  const shareUrl = (s) => `${location.origin === 'null' ? '' : location.origin}${location.pathname}?${toQuery(s)}`;
+  // A version from a link: a series ("8.0"), an exact release, or a PSMDB release
+  // without its build suffix ("8.0.38" finds 8.0.38-16).
+  function resolveVersion(dist, v) {
+    if (seriesFor(KB, dist).includes(v)) return { major: v, exact: '' };
+    let major;
+    try { major = majorOf(v); } catch { return null; }
+    const list = releasesFor(KB, dist, major);
+    const hit = list.find((r) => r.version === v) ?? list.find((r) => r.version.startsWith(`${v}-`));
+    return { major, exact: hit?.version ?? '' };
+  }
+  function fromQuery(search) {
+    const q = new URLSearchParams(search);
+    if (!q.has('from') && !q.has('to') && !q.has('dist')) return null;
+    const s = { ...EXAMPLE, fromExact: '', toExact: '', os: '', drivers: [] };
+    if (DIST_LABEL[q.get('dist')]) s.dist = q.get('dist');
+    if (q.get('platform') === 'operator') s.platform = 'operator';
+    if (['apt', 'yum'].includes(q.get('pm'))) s.pm = q.get('pm');
+    if (TOPO[q.get('topology')]) s.topology = q.get('topology');
+    if (['x86_64', 'aarch64'].includes(q.get('arch'))) s.arch = q.get('arch');
+    for (const k of ['os', 'fcv', 'pbm', 'pmm', 'operator']) if (q.get(k)) s[k] = q.get(k);
+    const from = q.get('from') && resolveVersion(s.dist, q.get('from'));
+    if (from) { s.fromMajor = from.major; s.fromExact = from.exact; }
+    const to = q.get('to') && resolveVersion(s.dist, q.get('to'));
+    if (to) { s.to = to.major; s.toExact = to.exact; }
+    s.drivers = (q.get('drivers') ?? '').split(',').filter(Boolean).map((x) => { const i = x.lastIndexOf(':'); return i > 0 ? { key: x.slice(0, i), version: x.slice(i + 1) } : { key: x, version: '' }; });
+    return s;
+  }
+  function syncUrl(s) {
+    try { history.replaceState(null, '', `?${toQuery(s)}${location.hash}`); } catch { /* file:// or sandboxed frame */ }
+  }
+
   // ---------- rendering ----------
   let current = null;
   let checks = {};
@@ -648,6 +696,7 @@ const BUILD = /*__BUILD__*/;
     expStore.clear();
     const s = readForm();
     store.set('ur:form:v2', s);
+    syncUrl(s);
     const res = $('#result');
     let r;
     try { r = buildRoadmap(toInput(s), KB); } catch (e) { res.innerHTML = `<div class="err">${esc(e.message)}</div>`; current = null; return; }
@@ -692,7 +741,7 @@ const BUILD = /*__BUILD__*/;
       inp.fcv ? `FCV ${esc(inp.fcv)}` : '<span class="unset">FCV not checked</span>',
     ];
     const checkedLine = `<p class="checked">Checked for: ${checked.join(' · ')}${!inp.os || !inp.arch ? ' <span class="unset">· set the CPU and OS above to include the platform checks</span>' : ''}</p>`;
-    res.innerHTML = `<div class="summary">${route}<div class="row" style="gap:8px">${status}<button type="button" id="copy-md">Copy as Markdown</button></div></div>
+    res.innerHTML = `<div class="summary">${route}<div class="row" style="gap:8px">${status}<button type="button" id="copy-link">Copy link</button><button type="button" id="copy-md">Copy as Markdown</button></div></div>
       ${checkedLine}
       ${alerts.length ? `<ul class="alerts">${alerts.join('')}</ul>` : ''}
       ${drivers}
@@ -793,6 +842,11 @@ const BUILD = /*__BUILD__*/;
     if (tab) { ui.tab = Number(tab.dataset.tab); ui.sub = 'before'; render(); return; }
     const sub = e.target.closest('[data-sub]');
     if (sub) { ui.sub = sub.dataset.sub; render(); return; }
+    if (e.target.id === 'copy-link') {
+      const url = shareUrl(readForm());
+      copyText(url, () => toast('Link to this plan copied'), () => { window.prompt('Copy the link to this plan:', url); });
+      return;
+    }
     if (e.target.id === 'copy-md' && current) {
       const md = renderMarkdown(current);
       copyText(md, () => toast('Roadmap copied as Markdown'), () => {
@@ -914,7 +968,8 @@ const BUILD = /*__BUILD__*/;
 
   // ---------- boot ----------
   $('#footer').textContent = `Built ${BUILD.date}. Every check and step links to the MongoDB or Percona page it comes from. Nothing connects to your cluster. Test the plan on a staging environment before production.`;
-  writeForm(store.get('ur:form:v2') ?? EXAMPLE);
+  // A shared link wins over the selections saved in this browser.
+  writeForm(fromQuery(location.search) ?? store.get('ur:form:v2') ?? EXAMPLE);
   fillCatalogVersions();
   render();
   route();

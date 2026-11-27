@@ -37,6 +37,13 @@ The page is one self-contained file. The knowledge base, the planner and the sty
 - **Plan:** pick the distribution, the current and target version (series and exact version), the topology, where it runs and the current FCV. Under **More details** you can add the package manager, CPU, PBM, PMM and Operator versions and the application drivers. Each field has a **(?)** that explains what it is and how to get it.
 - **All changes by version:** pick a source and a target version and see every documented change between them, hop by hop.
 - **Copy as Markdown** puts the plan on the clipboard.
+- **Copy link** gives you a URL that opens the same plan, so you can send a colleague the exact upgrade you are looking at. The address bar follows the selectors too, for example:
+
+  ```
+  https://zelmario.github.io/mongodb-upgrade-roadmap/?dist=psmdb&from=6.0.29-23&to=8.0.38-16&topology=sharded&pm=yum&os=rhel8
+  ```
+
+  `from` and `to` take an exact release or a series (`to=8.0` picks the latest 8.0). For PSMDB the build suffix is optional (`from=8.0.34` finds 8.0.34-15). The other parameters are `platform=operator`, `arch`, `fcv`, `pbm`, `pmm`, `operator` and `drivers=pymongo:4.12.1,node:6.10.0`. A value that is not valid any more falls back to the default, so old links keep working.
 
 ## Development
 
