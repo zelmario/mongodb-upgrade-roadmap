@@ -270,7 +270,7 @@ test('steps are one list: MongoDB order with the Percona commands inside', () =>
   const m = r.hops[0].official.merged;
   assert.deepEqual(m.map((s) => s.heading), ['Upgrade secondary members of the replica set', 'Step down the replica set primary', 'Upgrade the previous primary', 'Enable backwards-incompatible 8.3 features']);
   assert.equal(m[0].substeps[0].heading, 'On each secondary, one at a time');
-  assert.match(m[0].substeps[0].cmd, /systemctl stop mongod\nsudo percona-release enable psmdb-83\nsudo yum install -y percona-server-mongodb-8\.3\.13-4\$\(rpm -E %\{dist\}\) percona-server-mongodb-tools\nsudo systemctl start mongod/);
+  assert.match(m[0].substeps[0].cmd, /systemctl stop mongod\nsudo percona-release enable psmdb-83\nsudo yum install -y percona-server-mongodb-8\.3\.17-5\$\(rpm -E %\{dist\}\) percona-server-mongodb-tools\nsudo systemctl start mongod/);
   assert.doesNotMatch(m[0].substeps[0].text, /Debian/);
   const sh = buildRoadmap({ from: '7.0.20', to: '8.0', topology: 'sharded' }, kb).hops[0].official.merged;
   const cfg = sh.find((s) => /config servers/i.test(s.heading));
@@ -282,7 +282,17 @@ test('CVE-2025-14847 flags affected and unfixed versions', () => {
   assert.ok(!buildRoadmap({ from: '8.0.17-6', to: '8.3' }, kb).cves.some((c) => c.id === 'CVE-2025-14847'));
   assert.ok(buildRoadmap({ from: '4.2.25-25', to: '4.4' }, kb).cves.some((c) => c.id === 'CVE-2025-14847' && /no fixed release/.test(c.message)));
   assert.ok(buildRoadmap({ from: '7.0.28', to: '8.0', toVersion: '8.0.16-5' }, kb).cves.some((c) => c.id === 'CVE-2025-14847' && c.which === 'target'));
-  assert.equal(buildRoadmap({ from: '7.0.45-24', to: '8.0', toVersion: '8.0.34-15' }, kb).cves.filter((c) => c.which === 'target').length, 0, 'latest 8.0 has no open CVE');
+  assert.equal(buildRoadmap({ from: '7.0.48-25', to: '8.0', toVersion: '8.0.38-16' }, kb).cves.filter((c) => c.which === 'target').length, 0, 'latest 8.0 has no open CVE');
+});
+
+test('a CVE fixed in a MongoDB release PSMDB skipped points at the next PSMDB release', () => {
+  // MongoDB fixed CVE-2026-118383 in 8.0.37; PSMDB went from 8.0.34-15 to 8.0.38-16.
+  const c = buildRoadmap({ from: '8.0.34-15', to: '8.0', toVersion: '8.0.38-16' }, kb).cves.find((x) => x.id === 'CVE-2026-118383');
+  assert.equal(c.which, 'current');
+  assert.equal(c.fixedIn, '8.0.38-16');
+  assert.equal(c.upstreamFix, '8.0.37');
+  // 6.0.30 has the CVE fix but not SERVER-131805: sharded clusters are still warned.
+  assert.ok(buildRoadmap({ from: '6.0.30', to: '7.0', distribution: 'mongodb-community', topology: 'sharded' }, kb).warnings.some((w) => /SERVER-131805/.test(w)));
 });
 
 test('OS support: blocker with the OS version to move to first', () => {
@@ -326,7 +336,7 @@ test('package installs: exact version, systemctl, no hand-started binaries', () 
 
 test('lab findings: mongos block, wait for SECONDARY, read-only checks, no duplicates', () => {
   const flat = (xs) => (xs ?? []).flatMap((x) => [x, ...flat(x.substeps)]);
-  const r = buildRoadmap({ from: '6.0.29-23', to: '8.0', topology: 'sharded', packageManager: 'yum' }, kb);
+  const r = buildRoadmap({ from: '6.0.30-24', to: '8.0', topology: 'sharded', packageManager: 'yum' }, kb);
   assert.ok(!r.warnings.some((w) => /latest Percona Server for MongoDB 6\.0 patch/.test(w)), 'no false latest-patch warning');
   for (const h of r.hops) {
     const steps = flat(h.official.merged);
@@ -450,17 +460,17 @@ test('lab test 2: apt tools pin, -y, confold, min-patch, OS filter, processManag
   assert.doesNotMatch(cur, /percona-server-mongodb-tools=/);
   assert.match(cur, /systemctl is-active mongod\nmongod --version \| head -1/);
   // Running the latest patch already: no "upgrade to the latest patch first" blocker.
-  const r = buildRoadmap({ from: '6.0.29-23', to: '8.0', os: 'ubuntu2204' }, kb);
+  const r = buildRoadmap({ from: '6.0.30-24', to: '8.0', os: 'ubuntu2204' }, kb);
   assert.ok(!r.hops.flatMap((h) => h.preflight).some((i) => /^min-patch-/.test(i.id)));
   assert.ok(!r.hops.flatMap((h) => h.preflight).some((i) => /Amazon Linux 2023/.test(i.action)), 'AL2023 prerequisite only on AL2023');
   const al = buildRoadmap({ from: '6.0.29-23', to: '7.0', os: 'amzn2023' }, kb);
   assert.ok(al.hops[0].preflight.some((i) => /Amazon Linux 2023/.test(i.action)));
   const pm = JSON.stringify(buildRoadmap({ from: '7.0.45-24', to: '8.0', packageManager: 'yum' }, kb));
   assert.match(pm, /the processManagement: line and the fork and pidFilePath lines/);
-  // 6.0 has no fixed patch for SERVER-131805: the warning must not name 6.0.29-23 as the fix.
-  const sh = buildRoadmap({ from: '6.0.29-23', to: '7.0', topology: 'sharded' }, kb);
+  // 6.0 has no fixed patch for SERVER-131805: the warning must not name 6.0.30-24 as the fix.
+  const sh = buildRoadmap({ from: '6.0.30-24', to: '7.0', topology: 'sharded' }, kb);
   const w = sh.warnings.find((x) => /SERVER-131805/.test(x));
-  assert.ok(w && !/fixed patch \(6\.0\.29-23\)/.test(w));
+  assert.ok(w && !/fixed patch \(6\.0\.30-24\)/.test(w));
 });
 
 test('minor polish: Enterprise is out of scope, driver links, all-database checks', () => {

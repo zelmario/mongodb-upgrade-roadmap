@@ -503,7 +503,7 @@
         "ga_date": null,
         "fcv": "9.0",
         "url": "https://repo.percona.com/psmdb-90/yum/testing/9/RPMS/x86_64/",
-        "note": "Release repo https://repo.percona.com/psmdb-90/yum/release/9/RPMS/x86_64/ has no packages on 2026-11-03; testing has 9.0.2-0 and 9.0.4-1. No docs.percona.com 9.0 upgrade page (upgrade-from-83.html returns 404)."
+        "note": "Release repo https://repo.percona.com/psmdb-90/yum/release/9/RPMS/x86_64/ has no packages on 2026-11-27; testing has 9.0.2-0, 9.0.4-1 and 9.0.8-1. No docs.percona.com 9.0 upgrade page (upgrade-from-83.html returns 404)."
       }
     ]
   },

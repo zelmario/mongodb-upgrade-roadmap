@@ -2,6 +2,45 @@
   "schema_version": 1,
   "cves": [
     {
+      "id": "CVE-2026-118383",
+      "cvss": 9.5,
+      "severity": "critical",
+      "title": "Pre-authentication use-after-free in MongoDB Server replica set primary catch-up",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-138119",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        },
+        {
+          "major": "6.0",
+          "fixed_in": "6.0.30"
+        },
+        {
+          "major": "5.0",
+          "fixed_in": "5.0.35"
+        },
+        {
+          "major": "4.4",
+          "fixed_in": "4.4.32"
+        }
+      ]
+    },
+    {
       "id": "CVE-2026-13072",
       "cvss": 9.2,
       "severity": "critical",
@@ -48,6 +87,33 @@
         {
           "major": "7.0",
           "fixed_in": "7.0.41"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120808",
+      "cvss": 9.1,
+      "severity": "critical",
+      "title": "Certificate Validation Bypass via IPv6 trust-result skip in macOS TLS client",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-130681",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
         }
       ]
     },
@@ -118,6 +184,72 @@
         {
           "major": "3.6",
           "fixed_in": null
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120824",
+      "cvss": 8.7,
+      "severity": "high",
+      "title": "Post-authentication use-after-free in MongoDB Server time-series bucket validation",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-136505",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120828",
+      "cvss": 8.7,
+      "severity": "high",
+      "title": "Memory exhaustion via abandoned far-future read-concern waiters in disaggregated storage",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-138119",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        },
+        {
+          "major": "6.0",
+          "fixed_in": "6.0.30"
+        },
+        {
+          "major": "5.0",
+          "fixed_in": "5.0.35"
+        },
+        {
+          "major": "4.4",
+          "fixed_in": "4.4.32"
         }
       ]
     },
@@ -299,6 +431,60 @@
       ]
     },
     {
+      "id": "CVE-2026-120815",
+      "cvss": 8.6,
+      "severity": "high",
+      "title": "Incorrect Authorization Check in MongoDB Server Localhost Exception Leads to Unauthorized Administrative Access",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-134872",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120822",
+      "cvss": 8.6,
+      "severity": "high",
+      "title": "Missing Authorization Check in MongoDB Server Replication-Related Administrative Command Leads to Unauthorized Data Access",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-136182",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
       "id": "CVE-2026-13059",
       "cvss": 8.6,
       "severity": "high",
@@ -364,6 +550,60 @@
         {
           "major": "3.4",
           "fixed_in": "3.4.22"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120804",
+      "cvss": 8.2,
+      "severity": "high",
+      "title": "Credential-handle retention via missing flag set in Windows Kerberos auth handler",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-130268",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120813",
+      "cvss": 8.2,
+      "severity": "high",
+      "title": "Plaintext storage of encrypted fields via duplicate keys in client-side encryption schema parsing",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-132517",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
         }
       ]
     },
@@ -716,6 +956,56 @@
       ]
     },
     {
+      "id": "CVE-2026-120807",
+      "cvss": 7.5,
+      "severity": "high",
+      "title": "Privilege escalation via fail-open user lookup in X.509 cluster-membership guard",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-130169",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120814",
+      "cvss": 7.5,
+      "severity": "high",
+      "title": "MultiUpdateCoordinator state replay lets a shard administrator create a persistent cluster root user",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-133600",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        }
+      ]
+    },
+    {
       "id": "CVE-2026-18706",
       "cvss": 7.5,
       "severity": "high",
@@ -987,6 +1277,147 @@
         {
           "major": "9.0",
           "fixed_in": "9.0.4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120803",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "MongoDB SBE $locf Window Accumulator Use-After-Free Enables Heap OOB Read and Server Crash",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-135180",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120810",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "Uncontrolled Resource Consumption in MongoDB Server Aggregation Framework via Internal Expression Leads to Denial of Service",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-132430",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120817",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "Post-authentication race condition in MongoDB Server geospatial schema validation",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-135655",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120818",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "Use-After-Free in MongoDB Server JavaScript Support for Aggregation Leads to Information Disclosure",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-135727",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120821",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "Post-authentication use-after-free in MongoDB Server aggregation sub-pipelines",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-136285",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120825",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "Improper Authorization in MongoDB Server Aggregation Framework View Definition Validation Leads to Unauthorized Collection Access",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-136876",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120826",
+      "cvss": 7.1,
+      "severity": "high",
+      "title": "Improper Authorization in MongoDB Server Sharded View Definition Handling Leads to Cross-Database Unauthorized Access",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-137361",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
         }
       ]
     },
@@ -2167,6 +2598,33 @@
         {
           "major": "7.0",
           "fixed_in": "7.0.35"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-120806",
+      "cvss": 7.0,
+      "severity": "high",
+      "title": "Authorization role-graph corruption via no-op cleanup filters in dropAllRolesFromDatabase",
+      "date": "2026-11-10",
+      "url": "https://jira.mongodb.org/browse/SERVER-130261",
+      "source": "https://www.mongodb.com/resources/products/mongodb-security-bulletins",
+      "affected": [
+        {
+          "major": "9.0",
+          "fixed_in": "9.0.7"
+        },
+        {
+          "major": "8.3",
+          "fixed_in": "8.3.16"
+        },
+        {
+          "major": "8.0",
+          "fixed_in": "8.0.37"
+        },
+        {
+          "major": "7.0",
+          "fixed_in": "7.0.48"
         }
       ]
     },
